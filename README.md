@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icons/tyrant-t-icon.png" alt="Tyrant icon" width="132" />
+<img src="icons/tyrant-t-icon.png" alt="Tyrant" width="132" />
 
 # TYRANT QUEST COMPLETER
 
