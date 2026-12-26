@@ -12,7 +12,7 @@
 
 <a href="https://tyrant.pc.ci"><strong>Tyrant</strong></a>
 
-**Made by [Error](https://www.errorr.bond) · [Nissan Dela Cruz](https://nissu.xyz)**
+**Made by [Error](https://errorr.cyou) · [Nissan Dela Cruz](https://nissu.xyz)**
 
 </div>
 
