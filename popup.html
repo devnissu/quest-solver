@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quest Completer</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="wrap">
+
+    <a class="srv" href="https://tyrant.pc.ci" target="_blank" rel="noopener" aria-label="Open Tyrant website">
+        <img src="../icons/tyrant-t-icon.png" alt="Tyrant T icon">
+        <span class="srv-t"><b>Tyrant</b></span>
+        <span class="srv-go">OPEN ›</span>
+    </a>
+
+    <!-- Header -->
+    <div class="hdr">
+        <div class="logo">
+            <span class="logo-icon">🎯</span>
+            <div>
+                <div class="logo-name">QUEST COMPLETER</div>
+                <div class="logo-sub">Made by Error · Auto Quest · All Types</div>
+            </div>
+        </div>
+        <div id="status-badge" class="badge standby">STANDBY</div>
+    </div>
+
+    <!-- Status grid -->
+    <div class="section">
+        <div class="sec-title">STATUS</div>
+        <div class="stat-grid">
+            <div class="stat-item">
+                <span class="s-lbl">QUESTS FOUND</span>
+                <span id="stat-found" class="s-val">---</span>
+            </div>
+            <div class="stat-item">
+                <span class="s-lbl">COMPLETED</span>
+                <span id="stat-done" class="s-val">---</span>
+            </div>
+            <div class="stat-item">
+                <span class="s-lbl">CURRENT QUEST</span>
+                <span id="stat-current" class="s-val">None</span>
+            </div>
+            <div class="stat-item">
+                <span class="s-lbl">PROGRESS</span>
+                <span id="stat-progress" class="s-val">---</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Master START button -->
+    <div class="section">
+        <div class="sec-title">CONTROL</div>
+        <div class="tog-row" style="margin-bottom:10px;">
+            <span class="tog-lbl">AUTO SOLVE ENABLED</span>
+            <label class="tog">
+                <input type="checkbox" id="tog-enabled" checked>
+                <span class="tog-sl"></span>
+            </label>
+        </div>
+        <button id="btn-start" class="start-btn">▶ START SOLVING</button>
+        <button id="btn-stop" class="stop-btn" style="display:none;">⏹ STOP</button>
+        <div id="solve-log" class="solve-log"></div>
+    </div>
+
+    <!-- Quick controls -->
+    <div class="section">
+        <div class="sec-title">QUICK CONTROLS</div>
+
+        <div class="qrow">
+            <span class="q-lbl">SOLVE SPEED</span>
+            <input type="range" id="q-speed" class="q-sl" min="1" max="10" step="1" value="5">
+            <span class="q-val" id="q-speed-val">5x</span>
+        </div>
+        <div class="qrow">
+            <span class="q-lbl">HEARTBEAT</span>
+            <input type="range" id="q-heartbeat" class="q-sl" min="5" max="60" step="5" value="20">
+            <span class="q-val" id="q-heartbeat-val">20s</span>
+        </div>
+        <div class="qrow">
+            <span class="q-lbl">STREAM SIM</span>
+            <input type="range" id="q-stream" class="q-sl" min="1" max="60" step="1" value="15">
+            <span class="q-val" id="q-stream-val">15m</span>
+        </div>
+        <div class="qrow">
+            <span class="q-lbl">BOOST MULT</span>
+            <input type="range" id="q-boost" class="q-sl" min="1" max="5" step="0.5" value="2">
+            <span class="q-val" id="q-boost-val">2.0x</span>
+        </div>
+    </div>
+
+    <!-- Quest type presets -->
+    <div class="section">
+        <div class="sec-title">QUEST CATEGORIES</div>
+        <div class="preset-grid" id="preset-grid">
+            <button class="preset-btn active" data-preset="All">ALL</button>
+            <button class="preset-btn" data-preset="Stream">STREAM</button>
+            <button class="preset-btn" data-preset="Watch">WATCH</button>
+            <button class="preset-btn" data-preset="Play">PLAY</button>
+            <button class="preset-btn" data-preset="Chat">CHAT</button>
+            <button class="preset-btn" data-preset="Voice">VOICE</button>
+        </div>
+    </div>
+
+    <!-- Quest action toggles -->
+    <div class="section">
+        <div class="sec-title">QUEST ACTIONS</div>
+        <div class="togs-grid">
+            <div class="tog-item">
+                <span>STREAM</span>
+                <label class="tog"><input type="checkbox" id="tog-stream" checked><span class="tog-sl"></span></label>
+            </div>
+            <div class="tog-item">
+                <span>WATCH</span>
+                <label class="tog"><input type="checkbox" id="tog-watch" checked><span class="tog-sl"></span></label>
+            </div>
+            <div class="tog-item">
+                <span>PLAY</span>
+                <label class="tog"><input type="checkbox" id="tog-play" checked><span class="tog-sl"></span></label>
+            </div>
+            <div class="tog-item">
+                <span>CHAT</span>
+                <label class="tog"><input type="checkbox" id="tog-chat" checked><span class="tog-sl"></span></label>
+            </div>
+            <div class="tog-item">
+                <span>VOICE</span>
+                <label class="tog"><input type="checkbox" id="tog-voice" checked><span class="tog-sl"></span></label>
+            </div>
+            <div class="tog-item">
+                <span>REACT</span>
+                <label class="tog"><input type="checkbox" id="tog-react" checked><span class="tog-sl"></span></label>
+            </div>
+            <div class="tog-item">
+                <span>INVITE</span>
+                <label class="tog"><input type="checkbox" id="tog-invite"><span class="tog-sl"></span></label>
+            </div>
+            <div class="tog-item">
+                <span>BOOST</span>
+                <label class="tog"><input type="checkbox" id="tog-boost"><span class="tog-sl"></span></label>
+            </div>
+            <div class="tog-item">
+                <span>NITRO</span>
+                <label class="tog"><input type="checkbox" id="tog-nitro" checked><span class="tog-sl"></span></label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music -->
+    <div class="section">
+        <div id="music-root"></div>
+    </div>
+
+    <!-- Import config -->
+    <div class="section">
+        <div class="sec-title">IMPORT CONFIG</div>
+        <div class="drop-area" id="drop-area">
+            <div class="drop-icon">📂</div>
+            <div class="drop-text">Drop .json quest config here</div>
+            <div class="drop-sub">or click to browse</div>
+            <input type="file" id="file-input" accept=".json,.txt" style="display:none">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div>Quest Completer · MV3 · Kiwi Browser Ready</div>
+        <div>Open <strong style="color:#8fb0ff">discord.com/app</strong> then click START</div>
+        <div class="credits">Made by <a class="credits-name" href="https://www.errorr.bond" target="_blank" rel="noopener">Error</a> · <a class="credits-name" href="https://nissu.xyz" target="_blank" rel="noopener">Nissan Dela Cruz</a></div>
+        <div class="risk">Use at your own risk</div>
+    </div>
+
+</div>
+<script src="../music-ui.js"></script>
+<script src="popup.js"></script>
+<script src="music-popup.js"></script>
+</body>
+</html>
